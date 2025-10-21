@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 5.5 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #764ba2;
+        }
+        @media print {
+            .print-button, .standards-selector {
+                display: none;
+            }
+            .standards-content {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>State Standards Alignment</h1>
+            <div class="subtitle">Understanding AI: A Conceptual Approach</div>
+            <div class="lesson-info">Chapter 5, Lesson 5.5: Probability in Your Daily Life</div>
+        </div>
+        
+        <button class="print-button" onclick="window.print()">🖨️ Print Standards</button>
+        
+        <div class="content">
+            <div class="intro">
+                <p><strong>Lesson 5.5</strong> is a Discussion Day where students engage in a Gallery Walk activity examining how probability thinking applies to daily decision-making. Through analyzing eight real-world scenarios (weather decisions, technology triage, academic strategy, social predictions, evaluating claims, media recommendations, time horizons, and human vs. AI predictions), students develop heuristics for when to trust probability-based predictions. This lesson emphasizes critical thinking, evidence evaluation, collaborative discussion, and application of mathematical concepts to real-world contexts—aligning with multiple state standards for mathematics, social studies, career readiness, and scientific reasoning.</p>
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-select">Select Standards Framework:</label>
+                <select id="standards-select" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="colorado">Colorado</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.5 develops critical thinking about probability and evidence evaluation—essential skills for Mississippi's emphasis on college and career readiness. Students learn to make informed decisions based on data quality, pattern recognition, and appropriate trust calibration.
+                    </div>
+
+                    <h3>Mathematics Standards - Statistics and Probability (High School)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">MS.CCRS.Math.HSS-IC.2</div>
+                        <div class="standard-description">Decide if a specified model is consistent with results from a given data-generating process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Gallery Walk scenarios require students to evaluate whether probability predictions are consistent with the available data and whether patterns are stable enough to support reliable predictions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MS.CCRS.Math.HSS-CP.1</div>
+                        <div class="standard-description">Describe events as subsets of a sample space using characteristics of the outcomes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Students analyze scenarios involving probability assessment (weather, battery life, social behavior), identifying the sample space of possible outcomes and evaluating likelihood.</div>
+                    </div>
+
+                    <h3>English Language Arts - Speaking and Listening (Grades 9-12)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">MS.CCRS.ELA.SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Gallery Walk requires teams to discuss probability scenarios, build on previous teams' insights written on posters, and synthesize findings through structured team discussion questions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MS.CCRS.ELA.SL.9-10.3</div>
+                        <div class="standard-description">Evaluate a speaker's point of view, reasoning, and use of evidence and rhetoric.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Students evaluate claims in Gallery Walk scenarios (e.g., "students using this app improve grades by 23%"), assessing reasoning quality and evidence sufficiency.</div>
+                    </div>
+
+                    <h3>Career and Technical Education</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">MS.CTE.1</div>
+                        <div class="standard-description">Demonstrate employability skills including critical thinking, problem-solving, and decision-making.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Creating heuristics for evaluating probability-based predictions develops systematic decision-making frameworks applicable across career contexts from business to healthcare to technology.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MS.CTE.3</div>
+                        <div class="standard-description">Apply technical skills and knowledge to solve real-world problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Students apply probability concepts from Lessons 5.1-5.4 to authentic scenarios (academic strategy, technology decisions, evaluating marketing claims), developing practical judgment skills.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colorado Standards -->
+            <div id="colorado" class="standards-content">
+                <div class="standard-section">
+                    <h2>Colorado Academic Standards (CAS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.5 develops critical thinking about evidence, probability, and decision-making under uncertainty—central to Colorado's emphasis on preparing students for complex problem-solving in an information-rich world.
+                    </div>
+
+                    <h3>Mathematics - High School Statistics and Probability</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HS.S-IC.A.2</div>
+                        <div class="standard-description">Use data from a sample survey to estimate a population mean or proportion; develop a margin of error through the use of simulation models for random sampling.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Station 5 (evaluating claims) requires students to assess whether sample data ("847 users") supports population claims ("students improve grades by 23%"), developing understanding of data quality and generalizability.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HS.S-CP.A.1</div>
+                        <div class="standard-description">Describe events as subsets of a sample space and use probability concepts to solve problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Gallery Walk scenarios require identifying possible outcomes and assessing probabilities in contexts from weather forecasting to social behavior to technology reliability.</div>
+                    </div>
+
+                    <h3>Social Studies - High School</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.HS.1.1</div>
+                        <div class="standard-description">Analyze and evaluate sources and information for credibility, bias, accuracy, and relevance.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Students develop heuristics for evaluating probability-based claims, assessing data quality, source credibility, and appropriateness of using aggregate patterns for individual predictions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SS.HS.2.1</div>
+                        <div class="standard-description">Analyze and practice rights, roles, and responsibilities of citizens.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Understanding when to trust vs. question probability-based predictions prepares students for informed citizenship in a data-driven society where algorithms increasingly influence decisions.</div>
+                    </div>
+
+                    <h3>Reading, Writing, and Communicating - High School</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RWC.HS.1.1</div>
+                        <div class="standard-description">Use critical thinking to analyze author's craft and make informed decisions about quality and effectiveness of text.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Evaluating probability-based claims (marketing, media recommendations, AI predictions) requires critical analysis of how claims are constructed and whether evidence supports conclusions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">RWC.HS.2.1</div>
+                        <div class="standard-description">Engage in structured, collaborative discussions about texts, building on others' ideas.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Gallery Walk structure requires teams to build on previous teams' written insights and engage in four structured team discussion questions synthesizing findings.</div>
+                    </div>
+
+                    <h3>Career Development - High School</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CD.HS.1.1</div>
+                        <div class="standard-description">Evaluate how technology affects personal, community, and career choices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Station 8 (Human vs. AI predictions) directly addresses how AI capabilities compare to human judgment, preparing students to understand their role in technology-integrated careers.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CD.HS.2.1</div>
+                        <div class="standard-description">Demonstrate effective decision-making and problem-solving skills.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Creating trust heuristics—practical rules for when to trust probability predictions—develops systematic decision-making frameworks applicable to career and life contexts.</div>
+                    </div>
+
+                    <h3>Science - High School</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SC.HS.1.1</div>
+                        <div class="standard-description">Use mathematical and computational thinking to solve problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Students apply mathematical concepts about probability, confidence, correlation, and pattern recognition (from Lessons 5.1-5.4) to evaluate real-world scenarios.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.5 emphasizes mathematical reasoning, evidence-based argumentation, and collaborative discussion—core skills for college and career readiness.
+                    </div>
+
+                    <h3>Mathematics - High School Statistics and Probability</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.Math.HSS-IC.B.3</div>
+                        <div class="standard-description">Recognize the purposes of and differences among sample surveys, experiments, and observational studies; explain how randomization relates to each.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Station 5 requires students to evaluate data quality in claims ("based on self-reported data from 847 users"), understanding sampling limitations and how data collection methods affect reliability.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.Math.HSS-CP.A.2</div>
+                        <div class="standard-description">Understand that two events A and B are independent if the probability of A and B occurring together is the product of their probabilities.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Students analyze scenarios involving multiple factors (Station 2: battery life depends on usage patterns, time available, charging options) and assess how factors interact to affect probability.</div>
+                    </div>
+
+                    <h3>English Language Arts - Speaking and Listening (Grades 9-10)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Gallery Walk explicitly requires building on previous teams' written insights; team discussion questions require synthesizing findings across eight scenarios.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.3</div>
+                        <div class="standard-description">Evaluate a speaker's point of view, reasoning, and use of evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Students evaluate probability-based claims in multiple scenarios, assessing quality of reasoning and sufficiency of evidence for conclusions.</div>
+                    </div>
+
+                    <h3>English Language Arts - Writing (Grades 9-10)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.1</div>
+                        <div class="standard-description">Write arguments to support claims with clear reasons and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Field journal reflections require students to argue for specific trust heuristics using evidence from Gallery Walk scenarios and connecting to mathematical concepts from Lessons 5.3-5.4.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.5's inquiry-based approach to understanding probability in decision-making aligns with C3's emphasis on developing questions, evaluating evidence, and communicating reasoned conclusions.
+                    </div>
+
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.1.9-12</div>
+                        <div class="standard-description">Explain how a question represents key ideas in the field.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> The driving question "When should you trust probability-based predictions?" represents key ideas about evidence evaluation, data quality, and informed decision-making in a data-driven society.</div>
+                    </div>
+
+                    <h3>Dimension 2: Applying Disciplinary Concepts and Tools</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Eco.1.9-12</div>
+                        <div class="standard-description">Analyze how incentives influence choices that may result in policies with costs and benefits for different groups.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Station 5 addresses how marketing incentives can lead to misleading probability claims, requiring students to evaluate claims critically considering source motivations.</div>
+                    </div>
+
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide the selection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Gallery Walk exposes students to diverse probability scenarios requiring different evaluation approaches, building understanding that trust criteria must be calibrated to context.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D3.4.9-12</div>
+                        <div class="standard-description">Refine claims and counterclaims attending to precision, significance, and knowledge conveyed through the claim while pointing out the strengths and limitations of both.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Discussion Question 2 (Human vs. AI advantages) requires students to identify strengths and limitations of both human and AI probability thinking, refining understanding through evidence from scenarios.</div>
+                    </div>
+
+                    <h3>Dimension 4: Communicating Conclusions</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Creating trust heuristics (Question 3) requires students to construct systematic decision rules supported by evidence from multiple Gallery Walk scenarios and prior learning.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D4.3.9-12</div>
+                        <div class="standard-description">Present adaptations of arguments and explanations that feature evocative ideas and perspectives on issues to reach a range of audiences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Field journal reflections require students to articulate trust frameworks applicable to multiple contexts (AI predictions, human experts, data-driven claims, marketing), demonstrating transferability.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NGSS Standards -->
+            <div id="ngss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Next Generation Science Standards (NGSS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.5 develops scientific reasoning about evidence, uncertainty, and pattern recognition—core practices in scientific inquiry and data-driven decision-making.
+                    </div>
+
+                    <h3>Science and Engineering Practices - High School</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HS-ETS1-3</div>
+                        <div class="standard-description">Evaluate a solution to a complex real-world problem based on prioritized criteria and trade-offs that account for a range of constraints.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Gallery Walk scenarios require evaluating prediction reliability based on multiple criteria (data quality, pattern stability, stakes, time horizon), recognizing trade-offs between different factors.</div>
+                    </div>
+
+                    <h3>Crosscutting Concepts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.CC.Patterns</div>
+                        <div class="standard-description">Patterns can be used to identify cause and effect relationships.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Students apply understanding from Lesson 5.3 (AI finds correlations in patterns) to evaluate when patterns are stable enough to support predictions and when pattern-based reasoning fails.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.CC.Scale</div>
+                        <div class="standard-description">In considering phenomena, it is critical to recognize what is relevant at different size, time, and energy scales.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Station 7 explicitly addresses how prediction reliability changes with time scale (tomorrow's weather vs. long-term patterns), developing understanding of temporal scales in prediction.</div>
+                    </div>
+
+                    <h3>Mathematical and Computational Thinking</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.Practice.5</div>
+                        <div class="standard-description">Use mathematical and computational thinking to analyze and interpret data.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Students apply mathematical concepts about probability, confidence, and correlation from Lessons 5.1-5.4 to analyze real-world scenarios, connecting abstract concepts to practical judgment.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.Practice.6</div>
+                        <div class="standard-description">Construct explanations and design solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.5 Alignment:</strong> Creating trust heuristics (Question 3) requires students to construct systematic frameworks for evaluating predictions—designing practical solutions to the problem of determining reliability.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
